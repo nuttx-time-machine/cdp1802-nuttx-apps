@@ -249,7 +249,8 @@ static void spinlock_test_thread_num(unsigned thread_num)
     } lock;
 
   printf("Start Lock test:\n");
-  printf("Thread num: %u, Loop times: %d\n\n", thread_num, LOOP_TIMES);
+  printf("Thread num: %u, Loop times: %ld\n\n", thread_num,
+         (long)LOOP_TIMES);
 
   spin_lock_init(&lock.spinlock);
   run_test_thread(&lock, spinlock_t_test_thread, thread_num, "spinlock");

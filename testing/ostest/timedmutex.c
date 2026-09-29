@@ -144,7 +144,7 @@ static void *thread_func(FAR void *parameter)
       /* Release the lock and wait a bit in case the main thread wants it. */
 
       pthread_mutex_unlock(&g_mutex);
-      usleep(500 * 1000);
+      usleep(500 * 1000L);
     }
 
   g_running = false;
@@ -280,7 +280,7 @@ void timedmutex_test(void)
 
   /* Wait a bit to assure that the thread gets a chance to start */
 
-  usleep(500 * 1000);
+  usleep(500 * 1000L);
 
   /* Then unlock the mutex.  This should wake up the pthread. */
 
@@ -291,7 +291,7 @@ void timedmutex_test(void)
    * least once (it may probably loop and retake the mutex several times)
    */
 
-  usleep(500 * 1000);
+  usleep(500 * 1000L);
 
   /* The re-lock the mutex.  The pthread should now be waiting for the lock
    * or a timeout.

@@ -635,7 +635,7 @@ void cancel_test(void)
    * This is the dependency on signals:
    */
 
-  usleep(200 * 1000);
+  usleep(200 * 1000L);
 
   /* Then cancel it.  It should be in the pthread_cond_wait now.  The
    * behavior here is non-standard:  when the thread is at a cancellation

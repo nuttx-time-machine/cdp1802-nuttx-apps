@@ -81,7 +81,7 @@ static void ostest_gettime(struct timespec *tp)
       ASSERT(false);
     }
   else if (tp->tv_sec < 0 || tp->tv_nsec < 0 ||
-           tp->tv_nsec >= 1000 * 1000 * 1000)
+           tp->tv_nsec >= 1000L * 1000 * 1000)
     {
       printf("ostest_gettime: ERROR: clock_gettime returned bogus time\n");
       ASSERT(false);

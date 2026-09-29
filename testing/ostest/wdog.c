@@ -68,7 +68,7 @@ typedef struct wdtest_param_s
 #ifdef CONFIG_BUILD_FLAT
 static void wdtest_callback(wdparm_t param)
 {
-  FAR wdtest_param_t *wdtest_param = (FAR wdtest_param_t *)param;
+  FAR wdtest_param_t *wdtest_param = (FAR wdtest_param_t *)(uintptr_t)param;
 
   /* Record the system tick at which the callback was triggered */
 
@@ -120,7 +120,7 @@ static void wdtest_once(FAR struct wdog_s *wdog, FAR wdtest_param_t *param,
   wdset_tick = clock_systime_ticks();
 
   wdtest_assert(wd_start(wdog, delay_tick, wdtest_callback,
-                         (wdparm_t)param) == OK);
+                         (wdparm_t)(uintptr_t)param) == OK);
 
   leave_critical_section(flags);
 
@@ -169,7 +169,7 @@ static void wdtest_rand(FAR struct wdog_s *wdog, FAR wdtest_param_t *param,
 
       wdset_tick = clock_systime_ticks();
       wdtest_assert(wd_start(wdog, delay_tick, wdtest_callback,
-                             (wdparm_t)param) == 0);
+                             (wdparm_t)(uintptr_t)param) == 0);
       if (cnt % 2)
         {
           leave_critical_section(flags);
@@ -203,7 +203,7 @@ static void wdtest_rand(FAR struct wdog_s *wdog, FAR wdtest_param_t *param,
 
 static void wdtest_callback_recursive(wdparm_t param)
 {
-  FAR wdtest_param_t *wdtest_param = (FAR wdtest_param_t *)param;
+  FAR wdtest_param_t *wdtest_param = (FAR wdtest_param_t *)(uintptr_t)param;
   clock_t             interval     = wdtest_param->interval;
 
   wdtest_param->callback_cnt   += 1;
@@ -237,7 +237,7 @@ static void wdtest_recursive(FAR struct wdog_s *wdog,
 
   wdtest_assert(wd_start(param->wdog, param->interval,
                          wdtest_callback_recursive,
-                         (wdparm_t)param) == OK);
+                         (wdparm_t)(uintptr_t)param) == OK);
 
   leave_critical_section(flags);
 
@@ -262,13 +262,13 @@ static void wdog_test_run(FAR wdtest_param_t *param)
 
   /* Wrong arguments of the wd_start */
 
-  wdtest_assert(wd_start(NULL, 0, NULL, (wdparm_t)NULL) != OK);
-  wdtest_assert(wd_start(NULL, 0, wdtest_callback, (wdparm_t)NULL) != OK);
-  wdtest_assert(wd_start(NULL, -1, NULL, (wdparm_t)NULL) != OK);
-  wdtest_assert(wd_start(NULL, -1, wdtest_callback, (wdparm_t)NULL) != OK);
-  wdtest_assert(wd_start(&test_wdog, 0, NULL, (wdparm_t)NULL) != OK);
-  wdtest_assert(wd_start(&test_wdog, -1, NULL, (wdparm_t)NULL) != OK);
-  wdtest_assert(wd_start(&test_wdog, -1, wdtest_callback, (wdparm_t)NULL)
+  wdtest_assert(wd_start(NULL, 0, NULL, (wdparm_t)0) != OK);
+  wdtest_assert(wd_start(NULL, 0, wdtest_callback, (wdparm_t)0) != OK);
+  wdtest_assert(wd_start(NULL, -1, NULL, (wdparm_t)0) != OK);
+  wdtest_assert(wd_start(NULL, -1, wdtest_callback, (wdparm_t)0) != OK);
+  wdtest_assert(wd_start(&test_wdog, 0, NULL, (wdparm_t)0) != OK);
+  wdtest_assert(wd_start(&test_wdog, -1, NULL, (wdparm_t)0) != OK);
+  wdtest_assert(wd_start(&test_wdog, -1, wdtest_callback, (wdparm_t)0)
                 != OK);
 
   /* Wrong arguments of the wd_cancel */
@@ -302,7 +302,7 @@ static void wdog_test_run(FAR wdtest_param_t *param)
   delay = CLOCK_MAX >> 2;
   delay -= 1;
   wdtest_assert(wd_start(&test_wdog, delay,
-                         wdtest_callback, (wdparm_t)param) == OK);
+                         wdtest_callback, (wdparm_t)(uintptr_t)param) == OK);
 
   /* Sleep for 1s */
 
